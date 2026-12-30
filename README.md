@@ -53,11 +53,12 @@ limited functionality when used without `std`.
 The `libm` feature uses pure-Rust floating point implementations in `no_std`
 builds, enabling the `Float` trait and related `Complex` methods.
 
-The `rand` feature enables randomization traits in `num-bigint` and
-`num-complex`.
+The `rand` feature enables randomization traits in `num-complex` and, when
+`num-bigint` is enabled separately (for example, with `std` or `alloc`), in
+`num-bigint`.
 
-The `serde` feature enables serialization for types in `num-bigint`,
-`num-complex`, and `num-rational`.
+The `serde` feature enables serialization for types in `num-complex` and
+`num-rational`, and in `num-bigint` when it is enabled separately.
 
 The `num` meta-crate no longer supports features to toggle the inclusion of
 the individual sub-crates.  If you need such control, you are recommended to
@@ -71,8 +72,9 @@ Release notes are available in [RELEASES.md](RELEASES.md).
 
 The `num` crate as a whole is tested for rustc 1.60 and greater.
 
-The `num-traits`, `num-integer`, and `num-iter` crates are individually tested
-for rustc 1.8 and greater, if you require such older compatibility.
+For older compiler compatibility, `num-integer` and `num-iter` individually
+test Rust 1.31 and later. `num-traits` requires Rust 1.60. On toolchains older
+than 1.60, use dependency versions compatible with the older compiler as well.
 
 ## License
 
